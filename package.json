@@ -1,0 +1,121 @@
+{
+  "name": "mcp-runner",
+  "displayName": "MCP Runner",
+  "description": "A extension to help you manage your MCPs that you developed or just interacts with",
+  "version": "0.0.1",
+  "publisher": "dscorpsolutions",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dioschuarz/mcp-runner.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "extensionKind": [
+    "workspace",
+    "ui"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "MCPRunner",
+      "properties": {
+        "mcprunner.servers": {
+          "type": "object",
+          "default": {},
+          "description": "Configured MCP Servers (type: stdio or sse)"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mcprunner-sidebar",
+          "title": "MCP Runner",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "mcprunner-sidebar": [
+        {
+          "id": "mcprunner-servers-view",
+          "name": "Servers",
+          "icon": "$(server)",
+          "type": "tree"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "mcprunner.addServer",
+        "title": "Add MCP Server",
+        "icon": "$(add)"
+      },
+      {
+        "command": "mcprunner.deleteServer",
+        "title": "Delete MCP Server",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "mcprunner.refreshServers",
+        "title": "Refresh MCP Servers",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "mcprunner.simulateTool",
+        "title": "Simulate Call",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "mcprunner.addServer",
+          "when": "view == mcprunner-servers-view",
+          "group": "navigation"
+        },
+        {
+          "command": "mcprunner.refreshServers",
+          "when": "view == mcprunner-servers-view",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "mcprunner.deleteServer",
+          "when": "view == mcprunner-servers-view && (viewItem == server || viewItem == server-offline)"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.0",
+    "@vscode/webview-ui-toolkit": "^1.4.0"
+  }
+}
