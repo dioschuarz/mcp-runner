@@ -34,12 +34,19 @@ export class McpServerProvider implements vscode.TreeDataProvider<McpTreeItem> {
         const items: McpTreeItem[] = [];
 
         for (const [name, serverConfig] of Object.entries(config)) {
+            let icon = '$(terminal)';
+            if (serverConfig.type === 'sse') {
+                icon = '$(globe)';
+            } else if (serverConfig.type === 'http') {
+                icon = '$(cloud)';
+            }
+
             items.push(new McpTreeItem(
                 name,
                 name,
                 vscode.TreeItemCollapsibleState.Collapsed,
                 'server-offline', // default to offline until we actually connect
-                serverConfig.type === 'sse' ? '$(globe)' : '$(terminal)'
+                icon
             ));
         }
 

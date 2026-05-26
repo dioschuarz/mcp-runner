@@ -2,7 +2,7 @@
   "name": "mcp-runner",
   "displayName": "MCP Runner",
   "description": "A extension to help you manage your MCPs that you developed or just interacts with",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "publisher": "dscorpsolutions",
   "icon": "media/icon.png",
   "engines": {

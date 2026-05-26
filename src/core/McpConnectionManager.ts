@@ -1,6 +1,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { McpServerConfig } from "../types";
 
 export class McpConnectionManager {
@@ -29,6 +30,10 @@ export class McpConnectionManager {
         } else if (config.type === 'sse') {
             const url = new URL(config.url || "http://localhost:8000/sse");
             const transport = new SSEClientTransport(url);
+            await client.connect(transport);
+        } else if (config.type === 'http') {
+            const url = new URL(config.url || "http://localhost:8000/mcp");
+            const transport = new StreamableHTTPClientTransport(url);
             await client.connect(transport);
         } else {
             throw new Error(`Unsupported transport type: ${config.type}`);

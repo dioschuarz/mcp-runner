@@ -79,6 +79,23 @@ export class ConfigWebviewPanel {
                     command: data.command,
                     args: data.args ? data.args.split('\n').map((a: string) => a.trim()).filter((a: string) => a.length > 0) : []
                 };
+            } else if (data.type === 'http') {
+                let parsedUrl = data.url.trim();
+
+                // Auto-formatting for localhost or raw URLs missing protocol
+                if (!parsedUrl.startsWith('http://') && !parsedUrl.startsWith('https://')) {
+                    parsedUrl = "http://" + parsedUrl;
+                }
+
+                // Auto-append /mcp if missing
+                if (!parsedUrl.endsWith('/mcp')) {
+                    parsedUrl = parsedUrl.endsWith('/') ? parsedUrl + "mcp" : parsedUrl + "/mcp";
+                }
+
+                newConfig = {
+                    type: 'http',
+                    url: parsedUrl
+                };
             } else {
                 let parsedUrl = data.url.trim();
 
@@ -178,6 +195,7 @@ export class ConfigWebviewPanel {
                 <vscode-dropdown id="serverType">
                     <vscode-option value="stdio">Standard I/O (stdio - local script)</vscode-option>
                     <vscode-option value="sse">Server-Sent Events (sse - remote url)</vscode-option>
+                    <vscode-option value="http">Streamable HTTP (http - remote url)</vscode-option>
                 </vscode-dropdown>
             </div>
 
@@ -215,12 +233,22 @@ export class ConfigWebviewPanel {
                 stdioSection.style.display = 'flex';
 
                 typeDropdown.addEventListener('change', (e) => {
+                    const label = document.querySelector('label[for="urlInput"]');
                     if (e.target.value === 'stdio') {
                         stdioSection.style.display = 'flex';
                         sseSection.style.display = 'none';
+                    } else if (e.target.value === 'http') {
+                        stdioSection.style.display = 'none';
+                        sseSection.style.display = 'flex';
+                        if (label) label.textContent = 'Streamable HTTP Endpoint URL';
+                        const urlInput = document.getElementById('urlInput');
+                        if (urlInput) urlInput.placeholder = 'e.g. http://localhost:8000/mcp';
                     } else {
                         stdioSection.style.display = 'none';
                         sseSection.style.display = 'flex';
+                        if (label) label.textContent = 'SSE Endpoint URL';
+                        const urlInput = document.getElementById('urlInput');
+                        if (urlInput) urlInput.placeholder = 'e.g. http://localhost:8000/sse';
                     }
                 });
 
